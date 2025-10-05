@@ -1,0 +1,35 @@
+public class SelfInterruptDemo {
+
+    static class SelfInterruptingThread extends Thread {
+        public void run() {   // no @Override
+            System.out.println("Thread started... Performing task.");
+
+
+            for (int i = 1; i <= 5; i++) {
+                System.out.println("Task step " + i);
+                try {
+                    Thread.sleep(500); 
+                    } catch (InterruptedException e) {
+                    System.out.println("Thread was interrupted during sleep.");
+                    return;
+                }
+            }
+
+            System.out.println("Task completed. Now interrupting itself...");
+
+
+            Thread.currentThread().interrupt();
+
+            if (Thread.currentThread().isInterrupted()) {
+                System.out.println("Thread has interrupted itself successfully!");
+            }
+
+            System.out.println("Exiting thread...");
+        }
+    }
+
+   public static void main(String[] args) {
+        SelfInterruptingThread t = new SelfInterruptingThread();
+        t.start();
+    }
+}
